@@ -48,15 +48,18 @@ HTTP/1.1 201 Created
 {"id":4,"title":"Buy milk","done":false}
 ```
 
-## Swagger UI
+## Tests
 
-![Swagger UI](swagger.png)
-**4. Push to GitHub:**
+Python 3.11 or newer is required. From this directory, install the test dependencies and run the HTTP regression tests:
+
 ```bash
-git add requirements.txt .gitignore README.md
-git commit -m "Stage 6: publish and docs"
+python -m pip install -r requirements-dev.txt
+python -m unittest discover -s tests -v
+python -m pip check
+```
 
-# Create repo on GitHub first, then link and push
-git remote add origin https://github.com/your-username/flyrank-week2-task-api.git
-git branch -M main
-git push -u origin main
+The runtime requirements pin FastAPI, Pydantic and Uvicorn. TestClient additionally needs HTTPX, declared in requirements-dev.txt. The tests restore the in-memory task data after each case.
+
+## Storage
+
+Tasks are held in process memory. Restarting the server resets the sample data; multiple worker processes do not share task state. Use one worker for this demo.
